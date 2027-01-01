@@ -14,6 +14,10 @@ output "schema_validation_schemas_name" {
   description = "Map of name values across all schema_validation_schemas, keyed the same as var.schema_validation_schemas except keys with no name are omitted"
   value       = { for k, v in cloudflare_schema_validation_schemas.schema_validation_schemas : k => v.name if v.name != null && length(v.name) > 0 }
 }
+output "schema_validation_schemas_omit_source" {
+  description = "Map of omit_source values across all schema_validation_schemas, keyed the same as var.schema_validation_schemas except keys with no omit_source are omitted"
+  value       = { for k, v in cloudflare_schema_validation_schemas.schema_validation_schemas : k => v.omit_source if v.omit_source != null }
+}
 output "schema_validation_schemas_schema_id" {
   description = "Map of schema_id values across all schema_validation_schemas, keyed the same as var.schema_validation_schemas except keys with no schema_id are omitted"
   value       = { for k, v in cloudflare_schema_validation_schemas.schema_validation_schemas : k => v.schema_id if v.schema_id != null && length(v.schema_id) > 0 }

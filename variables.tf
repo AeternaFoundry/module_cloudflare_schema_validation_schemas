@@ -7,6 +7,8 @@ Required:
     - source
     - validation_enabled
     - zone_id
+Optional:
+    - omit_source
 EOT
 
   type = map(object({
@@ -15,6 +17,7 @@ EOT
     source             = string
     validation_enabled = bool
     zone_id            = string
+    omit_source        = optional(bool)
   }))
 }
 
